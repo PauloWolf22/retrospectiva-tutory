@@ -1,0 +1,5 @@
+Fontes usadas no projeto (todas SIL Open Font License 1.1, Google Fonts):
+- Manrope (marca Tutory)
+- Big Shoulders Display (modelo 3, títulos condensados)
+- Unbounded (modelo 2, só números)
+- Permanent Marker (modelo 3, destaques)
