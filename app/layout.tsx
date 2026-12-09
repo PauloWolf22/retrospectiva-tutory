@@ -5,15 +5,12 @@ import "./globals.css";
 
 /** Manrope: fonte oficial da Tutory 2.0 (variável, 200–800) */
 const manrope = localFont({ src: "./fonts/Manrope.woff2", weight: "200 800", variable: "--font-manrope", display: "swap" });
-/** Anton (OFL): títulos condensados do modelo 3 · Pôster */
-/** Montserrat (OFL): títulos do modelo 2 · Deck */
-const montserrat = localFont({ src: "./fonts/Montserrat.woff", weight: "100 900", variable: "--font-montserrat", display: "swap" });
-/** Unbounded (OFL): títulos do modelo 2 · Deck */
+/** Big Shoulders Display (OFL): títulos condensados do modelo 3 · Pôster */
+/** Unbounded (OFL): números do modelo 2 · Deck */
 const unbounded = localFont({ src: "./fonts/Unbounded.woff2", weight: "200 900", variable: "--font-unbounded", display: "swap" });
-/** Permanent Marker e Rubik Wet Paint (OFL): capa de rua do modelo 3 */
+/** Permanent Marker (OFL): única fonte expressiva do modelo 3, só nos destaques */
 const marker = localFont({ src: "./fonts/PermanentMarker.woff2", weight: "400", variable: "--font-marker", display: "swap" });
-const wet = localFont({ src: "./fonts/RubikWetPaint.woff2", weight: "400", variable: "--font-wet", display: "swap" });
-const anton = localFont({ src: "./fonts/Anton.woff", weight: "400", variable: "--font-anton", display: "swap" });
+const cond = localFont({ src: "./fonts/BigShouldersDisplay.woff2", weight: "500 900", variable: "--font-cond", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Retrospectiva Tutory",
@@ -29,7 +26,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className="dark">
-      <body className={`${manrope.variable} ${anton.variable} ${montserrat.variable} ${unbounded.variable} ${marker.variable} ${wet.variable} font-sans antialiased`}>{children}</body>
+      <body className={`${manrope.variable} ${cond.variable} ${unbounded.variable} ${marker.variable} font-sans antialiased`}>{children}</body>
     </html>
   );
 }

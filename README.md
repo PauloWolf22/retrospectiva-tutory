@@ -145,3 +145,17 @@ Medido com CPU 4x mais lenta (celular intermediário). Antes → depois (fps): M
 - Granulado parado no tamanho da tela; brilhos dos ingressos e do cérebro como luz fixa atrás (sem `filter`).
 - Contorno animado dos cartões de vidro parado no celular.
 - 3D recomprimidos (~5,4 MB → ~4 MB), decodificação assíncrona e pré-carregamento em segundo plano do modelo ativo; JS do protótipo minificado (1 MB → 430 KB).
+
+## Rodada 14 · revisão do time de TI (PR #1)
+Os 11 pontos do comentário da revisão, aplicados aos três modelos:
+1. **Grade no desktop:** a história agora é uma coluna central 9:16 (como stories), com o fundo continuando nas laterais e as setas fora da coluna. Título, número e texto de apoio ficam empilhados e próximos.
+2. **Escala tipográfica:** números grandes caíram de até 34cqmin para quatro degraus (12 · 16 · 20 · 26cqmin); legendas subiram.
+3. **3D no desktop:** como a coluna tem ~506px de largura em 1440×900, o selo (66cqmin) aparece com ~330px e a esmeralda com ~200px, ou seja, abaixo dos 400px dos renders. Não é preciso reexportar.
+4. **Legendas no celular:** nada abaixo de 3,1cqmin (≈12px em 390px de largura); legendas com opacidade de 65% em vez de 35–55%. Telas mais baixas (proporção ≥ 1:2, desktop e celulares tipo 375×667) ganham respiro e título um pouco menores para nada se sobrepor.
+5. **M1 "312h":** removido o `-webkit-text-stroke` da face do número (os cantos cruzados sumiram).
+6. **M1 aulas:** os cartões de vidro não se sobrepõem mais; ficam espaçados e com opacidade cheia.
+7. **M1 perfil:** os traços agora têm ícone pelo assunto (lua para "à noite", calendário para "não falha", troféu para "% da turma"), sem 01/02/03.
+8. **M2 "Você dedicou":** os blocos formam duas fileiras iguais que ocupam a largura toda (13 + 13), sem quebrar em 25 + 1.
+9. **M3 maior sequência:** os dias comuns ficaram mais apagados, a sequência ganhou laranja quente e o início e fim aparecem anotados embaixo (19/jul → 3/set).
+10. **M2 fontes:** títulos e marcadores em Manrope ExtraBold (a fonte da marca); Unbounded só nos números. Montserrat saiu do projeto.
+11. **M3 fontes:** Anton trocada por Big Shoulders Display (condensada contemporânea); Rubik Wet Paint saiu (o "2026" da capa usa a condensada com o preenchimento cromado); Permanent Marker ficou como única fonte expressiva, só nos destaques. Total do modelo: 3 famílias (Big Shoulders, Permanent Marker, Manrope).

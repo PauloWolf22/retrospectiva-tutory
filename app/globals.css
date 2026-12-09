@@ -88,9 +88,22 @@
 /* ───────── Palco ─────────
    Ocupa a tela inteira. Medidas internas em cqmin:
    retrato 1080×1920 → 100cqmin = largura; paisagem 1920×1080 → 100cqmin = altura. */
+.stage-root {
+  container-type: size;
+  container-name: viewport;
+}
 .stage {
   container-type: size;
   container-name: stage;
+}
+/* coluna central: no celular em pé ocupa tudo; em telas largas fica com proporção de stories */
+.story-col {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(100cqw, 56.25cqh); /* 9:16, a proporção de stories */
+  translate: -50% 0;
 }
 
 /* Classes próprias na camada "components" para que os utilitários do Tailwind sempre ganhem */
@@ -252,7 +265,6 @@
 .num3d-face {
   position: relative;
   white-space: nowrap;
-  -webkit-text-stroke: 0.008em rgb(255 255 255 / 0.55);
   filter: drop-shadow(0 0 0.08em rgb(127 168 255 / 0.65)) drop-shadow(0 0 0.3em rgb(59 123 245 / 0.45));
 }
 @keyframes sway {
@@ -545,6 +557,12 @@
     background: #e6efff;
   }
 }
+/* modelo 3: a sequência ganha outra família de cor (laranja quente) para se separar dos dias comuns */
+@keyframes streak-scan-warm {
+  0%, 100% { background: #ff8a3d; box-shadow: 0 0 0.6cqmin rgb(255 138 61 / 0.6); }
+  50% { background: #ffd2a8; box-shadow: 0 0 1.4cqmin rgb(255 160 90 / 0.9); }
+}
+[data-model="3"] .streak { animation-name: fill-dot, streak-scan-warm; }
 .streak {
   animation:
     fill-dot 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both,
@@ -776,14 +794,6 @@
   to { translate: 0 1.2cqmin; rotate: 2deg; }
 }
 
-/* tipografia: Montserrat, títulos fortes, destaque iridescente */
-[data-model="2"] .t-title,
-[data-model="2"] .t-display {
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.04;
-}
 [data-model="2"] .t-hl,
 [data-model="2"] .t-glasswords {
   font-style: normal;
@@ -834,11 +844,8 @@
 }
 [data-model="2"] .glass-light { border-radius: 2.4cqmin; }
 
-/* números: Montserrat, gradiente iridescente, sem extrusão */
+/* números: gradiente iridescente, sem extrusão (fonte: Unbounded, definida adiante) */
 [data-model="2"] .num3d {
-  font-family: var(--font-montserrat), "Montserrat", sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.06em;
   -webkit-box-reflect: none;
 }
 [data-model="2"] .num3d-layer { display: none; }
@@ -934,12 +941,12 @@
   to { translate: 0 1.4cqmin; rotate: 4deg; }
 }
 
-/* tipografia condensada gigante (Anton) */
+/* tipografia condensada gigante (Big Shoulders Display, grotesca condensada contemporânea) */
 [data-model="3"] .t-title,
 [data-model="3"] .t-display,
 [data-model="3"] .t-cardtitle {
-  font-family: var(--font-anton), "Anton", Impact, sans-serif;
-  font-weight: 400;
+  font-family: var(--font-cond), "Big Shoulders Display", "Arial Narrow", sans-serif;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.005em;
   line-height: 0.9;
@@ -1017,8 +1024,8 @@
 
 /* números: cromo iridescente condensado com extrusão funda */
 [data-model="3"] .num3d {
-  font-family: var(--font-anton), "Anton", Impact, sans-serif;
-  font-weight: 400;
+  font-family: var(--font-cond), "Big Shoulders Display", "Arial Narrow", sans-serif;
+  font-weight: 800;
   letter-spacing: 0;
   line-height: 0.88;
 }
@@ -1100,14 +1107,14 @@
 
 /* fólios */
 .folio-deck span {
-  font-size: 1.8cqmin;
+  font-size: 3cqmin;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: rgb(170 190 255 / 0.5);
 }
 .folio-poster span {
-  font-family: var(--font-anton), "Anton", Impact, sans-serif;
+  font-family: var(--font-cond), "Big Shoulders Display", "Arial Narrow", sans-serif;
   font-size: 3.2cqmin;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1122,14 +1129,14 @@
 [data-model="3"] .card-water { display: none; }
 
 /* utilitários das variações */
-.font-anton { font-family: var(--font-anton), "Anton", Impact, sans-serif; font-weight: 400; }
+.font-cond { font-family: var(--font-cond), "Big Shoulders Display", "Arial Narrow", sans-serif; font-weight: 800; }
 .sticker {
   display: inline-block;
   rotate: var(--tilt, -2deg);
   padding: 0.5em 0.8em 0.45em;
   background: #fdfdfe;
   color: #020308;
-  font-family: var(--font-anton), "Anton", Impact, sans-serif;
+  font-family: var(--font-cond), "Big Shoulders Display", "Arial Narrow", sans-serif;
   text-transform: uppercase;
   line-height: 1;
   box-shadow: 0.7cqmin 0.7cqmin 0 #0040c8;
@@ -1171,13 +1178,12 @@
   padding: 0.12em 0.14em 0.14em 0.04em;
   margin: -0.12em -0.14em -0.14em -0.04em;
 }
-/* Anton: entrelinha que cabe o acento da linha de baixo */
+/* condensada: entrelinha que cabe o acento da linha de baixo */
 [data-model="3"] .t-title,
 [data-model="3"] .t-display { line-height: 1.04; }
 
 /* ═════════ Modelo 3 · capa de rua ═════════ */
 .font-marker { font-family: var(--font-marker), "Permanent Marker", cursive; font-weight: 400; }
-.font-wet { font-family: var(--font-wet), "Rubik Wet Paint", sans-serif; font-weight: 400; }
 .graffiti-tag {
   color: #fdfdfe;
   text-shadow: 0 0 0.12em rgb(57 224 255 / 0.7), 0 0 0.4em rgb(143 92 255 / 0.55);
@@ -1257,26 +1263,26 @@
 }
 .power-violet .power-img { filter: hue-rotate(38deg) saturate(1.25); }
 
-/* Modelo 2: títulos em Unbounded; marcadores sem "pílula" */
+/* Modelo 2: títulos em Manrope ExtraBold (a fonte da marca); Unbounded fica só nos números */
 [data-model="2"] .t-title,
 [data-model="2"] .t-display {
-  font-family: var(--font-unbounded), "Unbounded", sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
+  font-family: var(--font-manrope), "Manrope", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
 }
 [data-model="2"] .t-title { font-size: 6cqmin; }
 @container stage (orientation: landscape) { [data-model="2"] .t-title { font-size: 5cqmin; } }
-[data-model="2"] .t-hl, [data-model="2"] .t-glasswords { font-weight: 300; }
+[data-model="2"] .t-hl, [data-model="2"] .t-glasswords { font-weight: 500; }
 [data-model="2"] .t-over {
   display: block;
   padding: 0;
   border-radius: 0;
   background: none;
   box-shadow: none;
-  font-family: var(--font-unbounded), "Unbounded", sans-serif;
-  font-size: 2.2cqmin;
-  font-weight: 400;
+  font-family: var(--font-manrope), "Manrope", sans-serif;
+  font-size: 3.1cqmin;
+  font-weight: 600;
   text-transform: none;
   letter-spacing: 0.02em;
   color: rgb(214 190 255 / 0.85);
@@ -1371,7 +1377,7 @@
 .mini-ticket {
   display: inline-block;
   padding: 0.5em 1.1em 0.45em;
-  font-family: var(--font-anton), "Anton", Impact, sans-serif;
+  font-family: var(--font-cond), "Big Shoulders Display", "Arial Narrow", sans-serif;
   text-transform: uppercase;
   line-height: 1;
   color: #fdfdfe;
@@ -1458,3 +1464,13 @@
 }
 @keyframes pass-glow { to { transform: translate3d(-6%, 4%, 0) scale(1.1); } }
 .pass-glow { will-change: transform; }
+
+/* ───────── Telas mais baixas (desktop em 9:16, celulares antigos tipo 375×667) ─────────
+   Em proporção ≥ 1:2 sobra menos altura: o respiro de topo/rodapé e o título encolhem um pouco
+   para o visual não invadir os dados de baixo. */
+@container stage (min-aspect-ratio: 1/2) and (orientation: portrait) {
+  .screen-g { padding-top: 18cqmin; padding-bottom: 17cqmin; row-gap: 3.6cqmin; }
+  .screen-c { padding-top: 17cqmin; padding-bottom: 18cqmin; }
+  [data-model="3"] .t-title { font-size: 9.2cqmin; }
+  .t-title { font-size: 6.4cqmin; }
+}

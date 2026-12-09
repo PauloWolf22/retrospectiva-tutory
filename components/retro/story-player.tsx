@@ -150,7 +150,7 @@ export function StoryPlayer({ data, curta = false, inicio = 0, modelo = 1 }: { d
     <ModelContext.Provider value={model}>
     <main
       data-model={model}
-      className="stage relative h-dvh w-dvw select-none overflow-hidden bg-abyss text-snow"
+      className="stage-root relative h-dvh w-dvw select-none overflow-hidden bg-abyss text-snow"
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
       onPointerCancel={() => setHeld(false)}
@@ -172,6 +172,10 @@ export function StoryPlayer({ data, curta = false, inicio = 0, modelo = 1 }: { d
       {model === 2 && <DeckBackdrop step={idx} dir={dir} />}
       {model === 3 && <PosterBackdrop step={idx} dir={dir} />}
 
+      {/* Coluna da história: no celular ocupa a tela toda; no desktop vira uma coluna central
+          vertical (como stories), com o fundo continuando nas laterais. As medidas internas (cqmin)
+          passam a valer em relação a essa coluna. */}
+      <div className="stage story-col">
       {/* tela que sai e tela que entra (parallax: texto e visual se movem em velocidades diferentes) */}
       <div className={cn("absolute inset-0", model === 3 && "zz-camera")}>
       {[leaving, idx].map((i) => {
@@ -214,7 +218,6 @@ export function StoryPlayer({ data, curta = false, inicio = 0, modelo = 1 }: { d
         </div>
       )}
 
-      <FilmGrain model={model} />
 
       {/* barras de progresso */}
       <div className="absolute inset-x-[5.6cqmin] top-[5cqmin] z-20 flex gap-[0.6cqmin] land:inset-x-[3cqw] land:top-[3cqmin]">
@@ -241,10 +244,10 @@ export function StoryPlayer({ data, curta = false, inicio = 0, modelo = 1 }: { d
       <header className="pointer-events-none absolute inset-x-[8.9cqmin] top-[10cqmin] z-20 flex items-center justify-between land:inset-x-[3cqw] land:top-[6.4cqmin]">
         <Image src={logoBranco} alt="Tutory" className="h-[3.6cqmin] w-auto land:h-[2.8cqmin]" priority />
         <div className="pointer-events-auto flex items-center gap-[2cqmin]">
-          <span className="hidden text-[1.6cqmin] font-medium uppercase tracking-[0.24em] text-snow/55 land:inline">Retrospectiva {data.ano}</span>
+          
           {/* seletor de modelo visual */}
           <div role="radiogroup" aria-label="Modelo visual" data-nav className="model-switch flex h-[6cqmin] items-center gap-[0.4cqmin] rounded-full p-[0.6cqmin] land:h-[4.4cqmin] land:p-[0.45cqmin]">
-            <span className="px-[1.4cqmin] text-[1.8cqmin] font-semibold uppercase tracking-[0.16em] text-snow/50 land:px-[1cqmin] land:text-[1.3cqmin]">Modelo</span>
+            <span className="px-[1.4cqmin] text-[3.1cqmin] font-semibold uppercase tracking-[0.16em] text-snow/65 land:px-[1cqmin] land:text-[1.3cqmin]">Modelo</span>
             {MODELOS.map((m) => (
               <button
                 key={m.id}
@@ -255,7 +258,7 @@ export function StoryPlayer({ data, curta = false, inicio = 0, modelo = 1 }: { d
                 title={`Modelo ${m.id} · ${m.nome} (tecla M)`}
                 onClick={() => changeModel(m.id)}
                 className={cn(
-                  "relative h-full min-w-[6.4cqmin] rounded-full px-[1.2cqmin] text-[2cqmin] font-bold tabular-nums transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.96] after:absolute after:inset-[-0.8cqmin] after:content-[''] land:min-w-[4.6cqmin] land:text-[1.5cqmin]",
+                  "relative h-full min-w-[6.4cqmin] rounded-full px-[1.2cqmin] text-[3.1cqmin] font-bold tabular-nums transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.96] after:absolute after:inset-[-0.8cqmin] after:content-[''] land:min-w-[4.6cqmin] land:text-[1.5cqmin]",
                   model === m.id ? "bg-snow text-abyss" : "text-snow/70 hover:text-snow"
                 )}
               >
@@ -282,7 +285,7 @@ export function StoryPlayer({ data, curta = false, inicio = 0, modelo = 1 }: { d
           data-nav
           onClick={prev}
           aria-label="Tela anterior"
-          className="glass absolute left-[2cqw] top-1/2 z-20 hidden size-[6cqmin] -translate-y-1/2 place-items-center rounded-full opacity-60 transition hover:opacity-100 land:grid"
+          className="glass absolute -left-[10cqmin] top-1/2 z-20 hidden size-[7cqmin] -translate-y-1/2 place-items-center rounded-full opacity-60 transition hover:opacity-100 pointer-fine:grid"
         >
           <ChevronLeft className="size-[3cqmin]" />
         </button>
@@ -293,7 +296,7 @@ export function StoryPlayer({ data, curta = false, inicio = 0, modelo = 1 }: { d
           data-nav
           onClick={next}
           aria-label="Próxima tela"
-          className="glass absolute right-[2cqw] top-1/2 z-20 hidden size-[6cqmin] -translate-y-1/2 place-items-center rounded-full opacity-60 transition hover:opacity-100 land:grid"
+          className="glass absolute -right-[10cqmin] top-1/2 z-20 hidden size-[7cqmin] -translate-y-1/2 place-items-center rounded-full opacity-60 transition hover:opacity-100 pointer-fine:grid"
         >
           <ChevronRight className="size-[3cqmin]" />
         </button>
@@ -301,16 +304,20 @@ export function StoryPlayer({ data, curta = false, inicio = 0, modelo = 1 }: { d
 
       {/* dica de navegação */}
       {!screen.interactive && (
-        <p className="pointer-events-none absolute inset-x-0 bottom-[8cqmin] z-10 text-center text-[2cqmin] font-medium uppercase tracking-[0.24em] text-snow/35 land:bottom-[4.5cqmin] land:text-[1.5cqmin]">
-          <span className="land:hidden">Toque para continuar · segure para pausar</span>
-          <span className="hidden land:inline">Clique ou use ← → · espaço pausa</span>
+        <p className="pointer-events-none absolute inset-x-0 bottom-[8cqmin] z-10 text-center text-[3.1cqmin] font-medium uppercase tracking-[0.24em] text-snow/65 land:bottom-[4.5cqmin] land:text-[1.5cqmin]">
+          <span className="pointer-fine:hidden">Toque para continuar · segure para pausar</span>
+          <span className="hidden pointer-fine:inline">Clique ou use ← → · espaço pausa</span>
         </p>
       )}
       {(paused || held) && (
-        <div className="pointer-events-none absolute left-1/2 top-[16cqmin] z-20 -translate-x-1/2 rounded-full bg-black/40 px-[2.4cqmin] py-[1cqmin] text-[2cqmin] uppercase tracking-[0.2em] text-snow/70 backdrop-blur land:top-[10cqmin] land:text-[1.5cqmin]">
+        <div className="pointer-events-none absolute left-1/2 top-[16cqmin] z-20 -translate-x-1/2 rounded-full bg-black/40 px-[2.4cqmin] py-[1cqmin] text-[3.1cqmin] uppercase tracking-[0.2em] text-snow/70 backdrop-blur land:top-[10cqmin] land:text-[1.5cqmin]">
           Pausado
         </div>
       )}
+      </div>
+
+      {/* granulado sobre a tela inteira, por cima da coluna e do fundo */}
+      <FilmGrain model={model} />
     </main>
     </ModelContext.Provider>
   );

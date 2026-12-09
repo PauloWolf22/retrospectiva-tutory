@@ -28,7 +28,7 @@ export function Screen({
     return (
       <div
         className={cn(
-          "absolute inset-0 flex flex-col items-center justify-center gap-[5cqmin] px-[8.9cqmin] pt-[20cqmin] pb-[22cqmin] text-center",
+          "screen-c absolute inset-0 flex flex-col items-center justify-center gap-[5cqmin] px-[8.9cqmin] pt-[20cqmin] pb-[22cqmin] text-center",
           "land:gap-[3cqmin] land:pt-[13cqmin] land:pb-[11cqmin]",
           className
         )}
@@ -46,7 +46,7 @@ export function Screen({
   return (
     <div
       className={cn(
-        "absolute inset-0 grid px-[8.9cqmin] pt-[22cqmin] pb-[21cqmin]",
+        "screen-g absolute inset-0 grid px-[8.9cqmin] pt-[22cqmin] pb-[21cqmin]",
         "grid-cols-1 [grid-template-rows:auto_minmax(0,1fr)_auto] [grid-template-areas:'copy'_'visual'_'aside'] gap-y-[5cqmin]",
         "land:px-[8cqw] land:pt-[13cqmin] land:pb-[12cqmin] land:gap-x-[6cqw] land:gap-y-[4cqmin]",
         "land:[grid-template-columns:minmax(0,0.85fr)_minmax(0,1.15fr)] land:[grid-template-rows:1fr_auto_auto_1fr] land:[grid-template-areas:'._visual'_'copy_visual'_'aside_visual'_'._visual']",
@@ -74,7 +74,7 @@ const CAPITULO = /^(\d{2}\s*·|Fechamento$)/;
 export function Overline({ children, className, style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
   if (typeof children === "string" && CAPITULO.test(children.trim())) return null;
   return (
-    <p className={cn("t-over rise text-[2.1cqmin] font-semibold uppercase tracking-[0.22em] text-sky/90 tabular-nums land:text-[1.7cqmin]", className)} style={style}>
+    <p className={cn("t-over rise text-[3.1cqmin] font-semibold uppercase tracking-[0.22em] text-sky/90 tabular-nums land:text-[1.7cqmin]", className)} style={style}>
       {children}
     </p>
   );
@@ -107,5 +107,5 @@ export function Sub({ children, className, delay = 0.16 }: { children: ReactNode
 }
 
 export function Label({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("t-label text-[2cqmin] font-semibold uppercase tracking-[0.16em] text-snow/55 tabular-nums land:text-[1.6cqmin]", className)}>{children}</div>;
+  return <div className={cn("t-label text-[3.1cqmin] font-semibold uppercase tracking-[0.16em] text-snow/65 tabular-nums land:text-[1.6cqmin]", className)}>{children}</div>;
 }

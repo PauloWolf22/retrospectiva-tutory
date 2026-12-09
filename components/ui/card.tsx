@@ -14,7 +14,7 @@ function CardLabel({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-label"
-      className={cn("text-[2.1cqmin] font-medium uppercase tracking-[0.18em] text-muted-foreground", className)}
+      className={cn("text-[3.1cqmin] font-medium uppercase tracking-[0.18em] text-muted-foreground", className)}
       {...props}
     />
   );

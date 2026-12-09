@@ -22,7 +22,7 @@ const buttonVariants = cva(
         default: "h-10 px-5",
         lg: "h-12 px-7 text-base",
         /** escala com o palco */
-        xl: "h-[9cqmin] px-[4.6cqmin] text-[2.7cqmin] gap-[1.4cqmin] [&_svg]:size-[2.8cqmin] land:h-[7cqmin] land:px-[3.6cqmin] land:text-[2.1cqmin] land:[&_svg]:size-[2.2cqmin]",
+        xl: "h-[9cqmin] px-[4.6cqmin] text-[3.4cqmin] gap-[1.4cqmin] [&_svg]:size-[2.8cqmin] land:h-[7cqmin] land:px-[3.6cqmin] land:text-[2.1cqmin] land:[&_svg]:size-[2.2cqmin]",
         icon: "size-10",
       },
     },
