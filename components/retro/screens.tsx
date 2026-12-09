@@ -65,7 +65,7 @@ function CapaDeck({ d, next }: ScreenProps) {
         copy={
           <div>
             <Overline>{d.aluno.nome}, este é o</Overline>
-            <h1 className="t-display rise mt-[2.4cqmin] text-[16cqmin] leading-[1] land:text-[12cqmin]" style={d$(0.08)}>
+            <h1 className="t-display rise mt-[2.4cqmin] text-[16cqmin] leading-[1] land:text-[13cqmin]" style={d$(0.08)}>
               Seu <span className="t-hl">{d.ano}</span>
             </h1>
             <Sub className="mt-[3cqmin] max-w-[64cqmin]" delay={0.24}>Cada hora contou. Veja tudo o que você construiu na Tutory este ano.</Sub>
@@ -78,7 +78,7 @@ function CapaDeck({ d, next }: ScreenProps) {
             <span aria-hidden className="holo-ring absolute bottom-[6%] left-1/2 h-[14%] w-[64%] -translate-x-1/2" />
             <span aria-hidden className="holo-ring holo-ring-2 absolute bottom-[8.5%] left-1/2 h-[8%] w-[40%] -translate-x-1/2" />
             <span aria-hidden className="absolute inset-[16%] rounded-full bg-[radial-gradient(closest-side,rgb(59_123_245/0.55),rgb(123_60_255/0.25)_60%,transparent)] blur-[4cqmin]" />
-            <img decoding="async" src={ASSET("brain_glass_spin.webp")} alt="" className="brain-float relative -mt-[10%] w-[82%] max-w-none" />
+            <img decoding="async" src={ASSET("brain_glass_spin.webp")} alt="" className="hero-3d brain-float relative -mt-[10%] w-[82%] max-w-none" />
           </div>
         }
         aside={
@@ -122,7 +122,7 @@ function CapaPoster({ d, next }: ScreenProps) {
             <Overline>{d.aluno.nome}, este é o</Overline>
             <h1 className="rise relative mt-[3cqmin] leading-[0.8]" style={d$(0.08)} aria-label={`Seu ${d.ano}`}>
               <span aria-hidden className="font-marker graffiti-tag relative z-10 block -rotate-[7deg] text-[20cqmin] land:text-[13cqmin]">Seu</span>
-              <span aria-hidden className="font-cond graffiti-fill -mt-[3cqmin] block text-[26cqmin] land:text-[22cqmin]">{d.ano}</span>
+              <span aria-hidden className="font-cond graffiti-fill -mt-[3cqmin] block text-[26cqmin] land:text-[20cqmin]">{d.ano}</span>
             </h1>
           </div>
         }
@@ -131,10 +131,10 @@ function CapaPoster({ d, next }: ScreenProps) {
             <button type="button" data-hero onClick={start} aria-label="Iniciar retrospectiva" className="invite-glow rise group relative block -rotate-[9deg] outline-none transition-transform duration-200 ease-out hover:-rotate-[6deg] active:scale-[0.97]" style={d$(0.35)}>
               <span className="invite flex w-[60cqmin] items-stretch text-left land:w-[42cqmin]">
                 <span className="relative z-10 flex-1 px-[4cqmin] py-[2.8cqmin] land:px-[3cqmin] land:py-[2cqmin]">
-                  <span className="block text-[3.1cqmin] font-semibold uppercase tracking-[0.3em] text-snow/60 land:text-[1.2cqmin]">Retrospectiva Tutory</span>
+                  <span className="block text-[3.1cqmin] font-semibold uppercase tracking-[0.3em] text-snow/60 land:text-[1.8cqmin]">Retrospectiva Tutory</span>
                   <span className="font-cond mt-[0.6cqmin] block text-[7cqmin] uppercase leading-none land:text-[5cqmin]">{lit ? "Entrando" : "Entrar →"}</span>
                 </span>
-                <span className="relative z-10 grid w-[13cqmin] place-items-center border-l border-dashed border-white/30 text-[3.1cqmin] font-semibold uppercase tracking-[0.2em] text-snow/75 [writing-mode:vertical-rl] land:w-[9cqmin] land:text-[1.3cqmin]">Dez · {d.ano}</span>
+                <span className="relative z-10 grid w-[13cqmin] place-items-center border-l border-dashed border-white/30 text-[3.1cqmin] font-semibold uppercase tracking-[0.2em] text-snow/75 [writing-mode:vertical-rl] land:w-[9cqmin] land:text-[1.8cqmin]">Dez · {d.ano}</span>
               </span>
             </button>
           </div>
@@ -255,9 +255,9 @@ function Sequencia({ d }: ScreenProps) {
               <div className="grid gap-y-[1.25cqmin] land:gap-y-[1.1cqmin]">
                 {MESES.map((m, mi) => (
                   <div key={m} className="flex items-center gap-[0.62cqmin] land:gap-[0.55cqmin]">
-                    <span className="w-[7cqmin] shrink-0 text-[3.1cqmin] font-semibold tracking-[0.12em] text-snow/65 land:w-[5.6cqmin] land:text-[1.5cqmin]">{m}</span>
+                    <span className="w-[7cqmin] shrink-0 text-[3.1cqmin] font-semibold tracking-[0.12em] text-snow/65 land:w-[5.6cqmin] land:text-[1.8cqmin]">{m}</span>
                     {Array.from({ length: 31 }, (_, di) => {
-                      if (di >= DIAS_MES[mi]) return <i key={di} className="aspect-square w-[1.55cqmin] shrink-0 land:w-[1.75cqmin]" />;
+                      if (di >= DIAS_MES[mi]) return <i key={di} className="aspect-square w-[1.55cqmin] shrink-0 land:w-[min(1.75cqmin,calc((43cqw-13cqmin)/31-0.55cqmin))]" />;
                       const idx = k++;
                       const streak = idx >= inicio && idx < inicio + dias;
                       const on = d.calendario[idx];
@@ -266,7 +266,7 @@ function Sequencia({ d }: ScreenProps) {
                         <i
                           key={di}
                           style={delay}
-                          className={cn("aspect-square w-[1.55cqmin] shrink-0 rounded-full land:w-[1.75cqmin]", streak ? "streak bg-sky" : on ? "dot-in bg-electric shadow-[0_0_0.6cqmin_rgb(0_64_200/0.8)]" : "bg-white/[0.07]")}
+                          className={cn("aspect-square w-[1.55cqmin] shrink-0 rounded-full land:w-[min(1.75cqmin,calc((43cqw-13cqmin)/31-0.55cqmin))]", streak ? "streak bg-sky" : on ? "dot-in bg-electric shadow-[0_0_0.6cqmin_rgb(0_64_200/0.8)]" : "bg-white/[0.07]")}
                         />
                       );
                     })}
@@ -324,9 +324,9 @@ function Ritmo({ d }: ScreenProps) {
         <Rise delay={0.35}>
           {/* uma barra de vidro dividida, em vez de duas caixas */}
           <div className="glass flex items-stretch rounded-full px-[4cqmin] py-[2.2cqmin] land:py-[1.6cqmin]">
-            <div className="flex-1"><Label>Horário favorito</Label><p className="mt-[0.6cqmin] text-[3.6cqmin] font-extrabold land:text-[2.8cqmin]">{d.horarioFavorito.inicio} <span className="text-[3.1cqmin] font-normal text-snow/65 land:text-[1.8cqmin]">até {d.horarioFavorito.fim}</span></p></div>
+            <div className="flex-1"><Label>Horário favorito</Label><p className="mt-[0.6cqmin] text-[3.6cqmin] font-extrabold land:text-[2.6cqmin]">{d.horarioFavorito.inicio} <span className="text-[3.1cqmin] font-normal text-snow/65 land:text-[2.2cqmin]">até {d.horarioFavorito.fim}</span></p></div>
             <span className="mx-[3cqmin] w-px bg-white/15" />
-            <div className="flex-1"><Label>Dia mais forte</Label><p className="mt-[0.6cqmin] text-[3.6cqmin] font-extrabold land:text-[2.8cqmin]">{d.diaFavorito.nome} <span className="text-[3.1cqmin] font-normal text-snow/65 land:text-[1.8cqmin]">{d.diaFavorito.media}</span></p></div>
+            <div className="flex-1"><Label>Dia mais forte</Label><p className="mt-[0.6cqmin] text-[3.6cqmin] font-extrabold land:text-[2.6cqmin]">{d.diaFavorito.nome} <span className="text-[3.1cqmin] font-normal text-snow/65 land:text-[2.2cqmin]">{d.diaFavorito.media}</span></p></div>
           </div>
         </Rise>
       }
@@ -356,7 +356,7 @@ function Recorde({ d }: ScreenProps) {
           <RecordeFundo />
           <div className="relative text-center" data-hero>
             <Label>{d.recorde.data}</Label>
-            <Num3D value={0} text={d.recorde.duracao} className="mt-[1.6cqmin] text-[16cqmin] land:text-[14cqmin]" />
+            <Num3D value={0} text={d.recorde.duracao} className="mt-[1.6cqmin] text-[16cqmin] land:text-[13cqmin]" />
             <Sub className="mt-[2cqmin] text-[3.4cqmin]!" delay={0.4}>em um único dia</Sub>
           </div>
         </div>
@@ -374,7 +374,7 @@ function Aulas({ d }: ScreenProps) {
         <>
           <Overline>02 · Conteúdo</Overline>
           <div className="mt-[2cqmin] flex items-end gap-[3cqmin] land:block">
-            <span data-hero className="inline-block"><Num3D value={d.aulas} className="text-[26cqmin] land:text-[22cqmin]" /></span>
+            <span data-hero className="inline-block"><Num3D value={d.aulas} className="text-[26cqmin] land:text-[20cqmin]" /></span>
             <Title className="mt-0 mb-[2cqmin] land:mt-[3cqmin]">aulas<br className="land:hidden" /> assistidas</Title>
           </div>
         </>
@@ -388,8 +388,8 @@ function Aulas({ d }: ScreenProps) {
                   <Play className="ml-[0.3cqmin] size-[2.8cqmin] fill-current" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[3.4cqmin] font-bold land:text-[2.8cqmin]">{c.nome}</p>
-                  <p className="mt-[0.5cqmin] text-[3.1cqmin] text-snow/60 land:text-[1.9cqmin]">{c.detalhe}</p>
+                  <p className="truncate text-[3.4cqmin] font-bold land:text-[2.6cqmin]">{c.nome}</p>
+                  <p className="mt-[0.5cqmin] text-[3.1cqmin] text-snow/60 land:text-[2.2cqmin]">{c.detalhe}</p>
                 </div>
                 <div className="hidden h-[0.8cqmin] w-[12cqmin] overflow-hidden rounded-full bg-white/10 land:block">
                   <div className="grow-x h-full rounded-full bg-[linear-gradient(90deg,#3B7BF5,#D0DDEF)]" style={{ width: `${100 - i * 15}%`, ["--d" as string]: `${0.9 + i * 0.18}s` }} />
@@ -454,7 +454,7 @@ function Questoes({ d }: ScreenProps) {
           <QuestoesFundo />
           <div className="absolute inset-0"><Ring pct={pct} id="rq" stroke={34} /></div>
           <div className="relative text-center">
-            <Num3D value={d.questoes.acertos} className="text-[16cqmin] land:text-[11cqmin]" />
+            <Num3D value={d.questoes.acertos} className="text-[16cqmin] land:text-[13cqmin]" />
             <Label className="mt-[3cqmin]">acertos · {Math.round(pct * 100)}%</Label>
           </div>
         </div>
@@ -563,7 +563,7 @@ function Redacoes({ d }: ScreenProps) {
           <Tilt max={7}>
             <Card className="glass-bloom p-[5cqmin] land:p-[4cqmin]">
               <div className="flex items-start justify-between"><Label>Nota</Label>{r.top10 && <Badge>Top 10% da turma</Badge>}</div>
-              <span data-hero className="inline-block"><Num3D value={r.melhorNota} className="mt-[1cqmin] text-[26cqmin] land:text-[18cqmin]" /></span>
+              <span data-hero className="inline-block"><Num3D value={r.melhorNota} className="mt-[1cqmin] text-[26cqmin] land:text-[16cqmin]" /></span>
               <div className="grow-x mt-[6cqmin] mb-[3.6cqmin] h-px bg-[linear-gradient(90deg,rgb(208_221_239/0.8),transparent)]" style={d$(0.6)} />
               <Label>Tema</Label>
               <p className="rise mt-[1.4cqmin] text-[4cqmin] font-semibold leading-[1.25] text-balance land:text-[3.2cqmin]" style={d$(0.7)}>{r.tema}</p>
@@ -590,7 +590,7 @@ function MateriaEvoluiu({ d }: ScreenProps) {
               <div data-hero className="mt-[3.4cqmin] flex items-center justify-center gap-[3.4cqmin]">
                 <div><div className="text-[12cqmin] font-extrabold tracking-[-0.05em] text-snow/30 land:text-[8cqmin]">{m.de}%</div><Label className="mt-[1.2cqmin]">Jan</Label></div>
                 <ArrowRight className="size-[6cqmin] text-sky animate-[float_2s_ease-in-out_infinite]" />
-                <div><Num3D value={m.para} suffix="%" className="text-[16cqmin] land:text-[12cqmin]" /><Label className="mt-[3cqmin]">Dez</Label></div>
+                <div><Num3D value={m.para} suffix="%" className="text-[16cqmin] land:text-[13cqmin]" /><Label className="mt-[3cqmin]">Dez</Label></div>
               </div>
               <div className="mx-auto mt-[4.4cqmin] h-[1.8cqmin] w-full max-w-[60cqmin] overflow-hidden rounded-full border border-white/10 bg-white/[0.06]">
                 <div className="h-full rounded-full bg-white/20" style={{ width: `${m.de}%` }}>
@@ -620,7 +620,7 @@ function ProgressoGeral({ d }: ScreenProps) {
               <div data-hero className="relative aspect-square w-[min(50cqmin,100%)] land:w-[44cqmin]">
                 <Ring pct={p.cronograma / 100} id="rp" stroke={42} track="rgb(0 64 200 / .1)" />
                 <div className="absolute inset-0 grid place-content-center text-center">
-                  <CountText value={p.cronograma} suffix="%" className="block text-[16cqmin] leading-none text-electric land:text-[12cqmin]" />
+                  <CountText value={p.cronograma} suffix="%" className="block text-[16cqmin] leading-none text-electric land:text-[13cqmin]" />
                   <Label className="mt-[1cqmin] text-abyss/45">do cronograma</Label>
                 </div>
               </div>
@@ -713,8 +713,8 @@ function VideoMentor({ d }: ScreenProps) {
                   <>
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgb(59_123_245/0.55),transparent_62%)]" />
                     <div className="absolute inset-x-[4cqmin] top-[3.4cqmin] flex items-center justify-between land:inset-x-[3cqmin] land:top-[2.6cqmin]">
-                      <span className="rounded-full border border-white/20 bg-white/10 px-[2cqmin] py-[0.8cqmin] text-[3.1cqmin] font-semibold uppercase tracking-[0.2em] text-snow/80 backdrop-blur land:text-[1.5cqmin]">Recado do mentor</span>
-                      <span className="text-[3.1cqmin] font-semibold text-snow/70 land:text-[1.6cqmin]">{d.mentor.duracao}</span>
+                      <span className="rounded-full border border-white/20 bg-white/10 px-[2cqmin] py-[0.8cqmin] text-[3.1cqmin] font-semibold uppercase tracking-[0.2em] text-snow/80 backdrop-blur land:text-[1.8cqmin]">Recado do mentor</span>
+                      <span className="text-[3.1cqmin] font-semibold text-snow/70 land:text-[1.8cqmin]">{d.mentor.duracao}</span>
                     </div>
                     <button
                       type="button"
@@ -730,8 +730,8 @@ function VideoMentor({ d }: ScreenProps) {
                       <div className="flex items-center gap-[2.4cqmin]">
                         <div className="size-[8cqmin] shrink-0 rounded-full border-[0.3cqmin] border-snow/80 bg-[radial-gradient(circle_at_35%_30%,#D0DDEF,#3B7BF5_45%,#0040C8)] land:size-[6cqmin]" />
                         <div>
-                          <p className="text-[3.1cqmin] font-bold land:text-[2.4cqmin]">{d.mentor.nome}</p>
-                          <p className="text-[3.1cqmin] text-snow/60 land:text-[1.8cqmin]">{d.mentor.mentoria}</p>
+                          <p className="text-[3.1cqmin] font-bold land:text-[2.6cqmin]">{d.mentor.nome}</p>
+                          <p className="text-[3.1cqmin] text-snow/60 land:text-[2.2cqmin]">{d.mentor.mentoria}</p>
                         </div>
                       </div>
                       <div className="mt-[2.4cqmin] h-[0.6cqmin] overflow-hidden rounded-full bg-white/15">
@@ -932,7 +932,7 @@ function Meta({ d }: ScreenProps) {
           <Button variant="gloss" size="xl" onClick={() => setOk(true)} disabled={ok}>
             {ok ? <><Check />Meta definida</> : <>Definir minha meta<ArrowRight /></>}
           </Button>
-          <p className="text-[3.1cqmin] text-snow/60 land:text-[1.9cqmin]">
+          <p className="text-[3.1cqmin] text-snow/60 land:text-[2.2cqmin]">
             {ok ? `Em janeiro, "${d.metasSugeridas[sel]}" vira uma meta na sua plataforma.` : "Em janeiro ela vira uma meta na sua plataforma."}
           </p>
         </Rise>

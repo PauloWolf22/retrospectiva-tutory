@@ -74,7 +74,7 @@ const CAPITULO = /^(\d{2}\s*·|Fechamento$)/;
 export function Overline({ children, className, style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
   if (typeof children === "string" && CAPITULO.test(children.trim())) return null;
   return (
-    <p className={cn("t-over rise text-[3.1cqmin] font-semibold uppercase tracking-[0.22em] text-sky/90 tabular-nums land:text-[1.7cqmin]", className)} style={style}>
+    <p className={cn("t-over rise text-[3.1cqmin] font-semibold uppercase tracking-[0.22em] text-sky/90 tabular-nums land:text-[1.8cqmin]", className)} style={style}>
       {children}
     </p>
   );
@@ -100,12 +100,12 @@ export function Hl({ children, so3 = false }: { children: ReactNode; so3?: boole
 
 export function Sub({ children, className, delay = 0.16 }: { children: ReactNode; className?: string; delay?: number }) {
   return (
-    <p className={cn("t-sub rise text-[3.1cqmin] font-light leading-[1.5] text-snow/70 text-pretty land:text-[2.5cqmin]", className)} style={{ ["--d" as string]: `${delay}s` }}>
+    <p className={cn("t-sub rise text-[3.1cqmin] font-light leading-[1.5] text-snow/70 text-pretty land:text-[2.6cqmin]", className)} style={{ ["--d" as string]: `${delay}s` }}>
       {children}
     </p>
   );
 }
 
 export function Label({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("t-label text-[3.1cqmin] font-semibold uppercase tracking-[0.16em] text-snow/65 tabular-nums land:text-[1.6cqmin]", className)}>{children}</div>;
+  return <div className={cn("t-label text-[3.1cqmin] font-semibold uppercase tracking-[0.16em] text-snow/65 tabular-nums land:text-[1.8cqmin]", className)}>{children}</div>;
 }

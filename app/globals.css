@@ -6,6 +6,7 @@
 @custom-variant land (@container stage (orientation: landscape));
 /* Dispositivos com mouse */
 @custom-variant pointer-fine (@media (hover: hover) and (pointer: fine));
+@custom-variant wide (@container stage (min-aspect-ratio: 3/5));
 
 /* Tokens shadcn/ui mapeados para a paleta Tutory */
 :root {
@@ -96,14 +97,11 @@
   container-type: size;
   container-name: stage;
 }
-/* coluna central: no celular em pé ocupa tudo; em telas largas fica com proporção de stories */
+/* área da história: ocupa a janela inteira em qualquer tela (celular, tablet, desktop, TV).
+   O layout de cada tela se adapta pela orientação desse container (variante land:). */
 .story-col {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: min(100cqw, 56.25cqh); /* 9:16, a proporção de stories */
-  translate: -50% 0;
+  inset: 0;
 }
 
 /* Classes próprias na camada "components" para que os utilitários do Tailwind sempre ganhem */
@@ -1121,7 +1119,7 @@
   color: rgb(253 253 254 / 0.5);
 }
 @container stage (orientation: landscape) {
-  .folio-deck span { font-size: 1.4cqmin; }
+  .folio-deck span { font-size: 1.8cqmin; }
   .folio-poster span { font-size: 2.4cqmin; }
 }
 
@@ -1474,3 +1472,7 @@
   [data-model="3"] .t-title { font-size: 9.2cqmin; }
   .t-title { font-size: 6.4cqmin; }
 }
+
+/* Renders 3D têm 400px: nunca exibir maiores que isso (evita ampliação borrada no desktop/TV).
+   Em telas HiDPI, se ficar suave, reexportar os WebP em 800px e subir este limite. */
+.hero-3d { max-width: 400px !important; max-height: 400px !important; }

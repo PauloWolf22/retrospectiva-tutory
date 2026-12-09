@@ -148,9 +148,9 @@ Medido com CPU 4x mais lenta (celular intermediário). Antes → depois (fps): M
 
 ## Rodada 14 · revisão do time de TI (PR #1)
 Os 11 pontos do comentário da revisão, aplicados aos três modelos:
-1. **Grade no desktop:** a história agora é uma coluna central 9:16 (como stories), com o fundo continuando nas laterais e as setas fora da coluna. Título, número e texto de apoio ficam empilhados e próximos.
+1. **Grade no desktop:** a primeira tentativa (coluna 9:16 no centro) deixava o desktop com cara de celular e foi desfeita. O desktop voltou a ocupar a tela inteira, com layout próprio em paisagem (texto à esquerda, visual à direita), cabeçalho completo e setas nas bordas. Tudo foi conferido para não vazar nem cortar (ver "Responsividade" abaixo).
 2. **Escala tipográfica:** números grandes caíram de até 34cqmin para quatro degraus (12 · 16 · 20 · 26cqmin); legendas subiram.
-3. **3D no desktop:** como a coluna tem ~506px de largura em 1440×900, o selo (66cqmin) aparece com ~330px e a esmeralda com ~200px, ou seja, abaixo dos 400px dos renders. Não é preciso reexportar.
+3. **3D no desktop:** os renders têm 400px e agora nunca são exibidos maiores que isso (classe `.hero-3d`, `max-width/height: 400px`). Antes chegavam a 713px em 1920×1080. Se ficarem suaves em telas HiDPI, reexportar em 800px e subir o limite.
 4. **Legendas no celular:** nada abaixo de 3,1cqmin (≈12px em 390px de largura); legendas com opacidade de 65% em vez de 35–55%. Telas mais baixas (proporção ≥ 1:2, desktop e celulares tipo 375×667) ganham respiro e título um pouco menores para nada se sobrepor.
 5. **M1 "312h":** removido o `-webkit-text-stroke` da face do número (os cantos cruzados sumiram).
 6. **M1 aulas:** os cartões de vidro não se sobrepõem mais; ficam espaçados e com opacidade cheia.
@@ -159,3 +159,15 @@ Os 11 pontos do comentário da revisão, aplicados aos três modelos:
 9. **M3 maior sequência:** os dias comuns ficaram mais apagados, a sequência ganhou laranja quente e o início e fim aparecem anotados embaixo (19/jul → 3/set).
 10. **M2 fontes:** títulos e marcadores em Manrope ExtraBold (a fonte da marca); Unbounded só nos números. Montserrat saiu do projeto.
 11. **M3 fontes:** Anton trocada por Big Shoulders Display (condensada contemporânea); Rubik Wet Paint saiu (o "2026" da capa usa a condensada com o preenchimento cromado); Permanent Marker ficou como única fonte expressiva, só nos destaques. Total do modelo: 3 famílias (Big Shoulders, Permanent Marker, Manrope).
+
+### Responsividade (correção depois da revisão)
+- **Mudança:** o player voltou a ocupar a janela inteira em qualquer tela. O layout de cada tela muda pela orientação do container (`land:`), e telas largas em pé (tablet) usam a variante nova `wide:` (proporção ≥ 3:5).
+- **Desktop:** legendas com no mínimo 1,8cqmin (~16px em 900px de altura); números grandes em quatro degraus (13 · 16 · 20 · 26cqmin).
+- **Correções:**
+  - grade de dias do modelo 1 encolhe para caber na coluna;
+  - player de vídeo vira 16:9 no tablet;
+  - textos com `truncate` que cortavam agora quebram linha;
+  - o carimbo e o gráfico de inclinação saíram de baixo das setas.
+- **Verificação automática:** script que, para cada tela dos três modelos, aponta elementos fora da área útil, texto cortado por reticências e sobreposição entre texto e visual.
+  - Tamanhos testados: 1920×1080, 1440×900, 1366×768, 1280×720, 844×390 (celular deitado), 820×1180 (tablet), 390×844 e 360×640.
+  - Resultado: nada vaza. Só aparecem as ondas e a corrente do cartão final, que são decorativas e cortadas de propósito.

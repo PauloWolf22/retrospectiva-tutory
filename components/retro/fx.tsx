@@ -169,6 +169,6 @@ export type Asset3D = "owl" | "medal";
 export function Glass3D({ asset = "owl", className }: { asset?: Asset3D; className?: string }) {
   const src = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/3d/${asset}.webp`;
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt="" aria-hidden draggable={false} className={cn("pointer-events-none aspect-square max-w-none select-none", className)} />;
+  return <img src={src} alt="" aria-hidden draggable={false} className={cn("hero-3d pointer-events-none aspect-square max-w-none select-none", className)} />;
 }
 

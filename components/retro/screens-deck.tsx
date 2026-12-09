@@ -29,9 +29,9 @@ function Kpis({ items, delay = 0.5, className }: { items: [string, ReactNode, st
     <Rise delay={delay} className={cn("grid border-t border-[rgb(170_190_255/0.18)]", className)} style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0,1fr))` }}>
       {items.map(([l, v, note], i) => (
         <div key={l} className={cn("pt-[2.4cqmin]", i && "border-l border-[rgb(170_190_255/0.18)] pl-[3cqmin]")}>
-          <div className="t-label text-[3.1cqmin] text-[rgb(170_190_255/0.7)] land:text-[1.3cqmin]">{l}</div>
+          <div className="t-label text-[3.1cqmin] text-[rgb(170_190_255/0.7)] land:text-[1.8cqmin]">{l}</div>
           <div className="mt-[1cqmin] text-[6cqmin] font-semibold leading-none tracking-[-0.04em] tabular-nums land:text-[4.4cqmin]"><Tick v={v} /></div>
-          {note && <div className="mt-[0.8cqmin] text-[3.1cqmin] text-snow/65 land:text-[1.4cqmin]">{note}</div>}
+          {note && <div className="mt-[0.8cqmin] text-[3.1cqmin] text-snow/65 land:text-[1.8cqmin]">{note}</div>}
         </div>
       ))}
     </Rise>
@@ -40,7 +40,7 @@ function Kpis({ items, delay = 0.5, className }: { items: [string, ReactNode, st
 
 /** nota de rodapé de gráfico */
 function Fonte({ children }: { children: ReactNode }) {
-  return <p className="mt-[2cqmin] text-[3.1cqmin] text-snow/65 land:text-[1.3cqmin]">{children}</p>;
+  return <p className="mt-[2cqmin] text-[3.1cqmin] text-snow/65 land:text-[1.8cqmin]">{children}</p>;
 }
 
 /* ───────── 02 · HORAS — gráfico de unidades ───────── */
@@ -51,7 +51,7 @@ function Horas({ d }: ScreenProps) {
       copy={<><Overline>01 · Dedicação</Overline><Title>Você dedicou</Title></>}
       visual={
         <div className="w-full self-center">
-          <div data-hero><Num3D value={d.horasEstudo} suffix="h" className="text-[26cqmin] land:text-[26cqmin]" /></div>
+          <div data-hero><Num3D value={d.horasEstudo} suffix="h" className="text-[26cqmin] land:text-[20cqmin]" /></div>
           <Sub className="mt-[3cqmin]" delay={0.3}>de estudo na Tutory em {d.ano}.</Sub>
         </div>
       }
@@ -67,7 +67,7 @@ function Horas({ d }: ScreenProps) {
               <i key={i} className="dot-in h-[4.4cqmin] rounded-[0.4cqmin] bg-[linear-gradient(180deg,#9DBBFF,#3B7BF5_60%,#5b4dff)]" style={d$(0.6 + i * 0.03)} />
             ))}
           </div>
-          <p className="mt-[2cqmin] text-[3.2cqmin] font-semibold leading-[1.25] land:text-[2.4cqmin]">{d.equivalencia}</p>
+          <p className="mt-[2cqmin] text-[3.2cqmin] font-semibold leading-[1.25] land:text-[2.6cqmin]">{d.equivalencia}</p>
         </Rise>
       }
     />
@@ -87,7 +87,7 @@ function Sequencia({ d }: ScreenProps) {
           <div data-hero className="grid gap-y-[0.9cqmin]">
             {MESES.map((m, mi) => (
               <div key={m} className="flex items-center gap-[0.5cqmin]">
-                <span className="w-[6cqmin] shrink-0 text-[3.1cqmin] font-semibold tracking-[0.1em] text-snow/65 tabular-nums land:w-[4.6cqmin] land:text-[1.3cqmin]">{m}</span>
+                <span className="w-[6cqmin] shrink-0 text-[3.1cqmin] font-semibold tracking-[0.1em] text-snow/65 tabular-nums land:w-[4.6cqmin] land:text-[1.8cqmin]">{m}</span>
                 {idx[mi].map((p, di) => {
                   if (p < 0) return <i key={di} className="aspect-square w-[1.6cqmin] shrink-0 land:w-[1.75cqmin]" />;
                   const streak = p >= inicio && p < inicio + dias;
@@ -97,7 +97,7 @@ function Sequencia({ d }: ScreenProps) {
               </div>
             ))}
           </div>
-          <div className="mt-[2cqmin] flex items-center justify-end gap-[0.6cqmin] text-[3.1cqmin] text-snow/65 land:text-[1.2cqmin]">
+          <div className="mt-[2cqmin] flex items-center justify-end gap-[0.6cqmin] text-[3.1cqmin] text-snow/65 land:text-[1.8cqmin]">
             sem estudo <i className="size-[1.5cqmin] rounded-[0.3cqmin] bg-white/[0.06]" /><i className="size-[1.5cqmin] rounded-[0.3cqmin] bg-beam/80" /><i className="size-[1.5cqmin] rounded-[0.3cqmin] bg-[#c9b8ff]" /> sequência
           </div>
         </Rise>
@@ -124,7 +124,7 @@ function Ritmo({ d }: ScreenProps) {
               return (
                 <div key={SEMANA[i]} className="relative flex h-full flex-1 flex-col items-center justify-end">
                   {top && (
-                    <span className="rise absolute bottom-[calc(80%+2cqmin)] whitespace-nowrap text-[3.1cqmin] font-semibold text-[#c9b8ff] land:text-[1.4cqmin]" style={d$(1.1)}>
+                    <span className="rise absolute bottom-[calc(80%+2cqmin)] whitespace-nowrap text-[3.1cqmin] font-semibold text-[#c9b8ff] land:text-[1.8cqmin]" style={d$(1.1)}>
                       ↓ média {d.diaFavorito.media}
                     </span>
                   )}
@@ -135,7 +135,7 @@ function Ritmo({ d }: ScreenProps) {
           </div>
           <div className="mt-[1.4cqmin] flex gap-[1.6cqmin]">
             {SEMANA.map((s) => (
-              <span key={s} className="flex-1 text-center text-[3.1cqmin] font-semibold tracking-[0.08em] text-snow/65 land:text-[1.2cqmin]">{s}</span>
+              <span key={s} className="flex-1 text-center text-[3.1cqmin] font-semibold tracking-[0.08em] text-snow/65 land:text-[1.8cqmin]">{s}</span>
             ))}
           </div>
         </div>
@@ -153,14 +153,14 @@ function Aulas({ d }: ScreenProps) {
         <>
           <Overline>02 · Conteúdo</Overline>
           <div className="mt-[2cqmin] flex items-end gap-[3cqmin] land:block">
-            <span data-hero className="inline-block"><Num3D value={d.aulas} className="text-[20cqmin] land:text-[17cqmin]" /></span>
+            <span data-hero className="inline-block"><Num3D value={d.aulas} className="text-[20cqmin] land:text-[16cqmin]" /></span>
             <Title className="mt-0 mb-[2cqmin] land:mt-[2cqmin]">aulas<br />assistidas</Title>
           </div>
         </>
       }
       visual={
         <div className="w-full self-center">
-          <div className="grid grid-cols-[1fr_auto] border-b border-[rgb(170_190_255/0.3)] pb-[1.4cqmin] text-[3.1cqmin] font-semibold uppercase tracking-[0.16em] text-[rgb(170_190_255/0.7)] land:text-[1.2cqmin]">
+          <div className="grid grid-cols-[1fr_auto] border-b border-[rgb(170_190_255/0.3)] pb-[1.4cqmin] text-[3.1cqmin] font-semibold uppercase tracking-[0.16em] text-[rgb(170_190_255/0.7)] land:text-[1.8cqmin]">
             <span>Curso em destaque</span><span>Aulas</span>
           </div>
           {d.cursosDestaque.slice(0, 4).map((c, i) => {
@@ -168,12 +168,12 @@ function Aulas({ d }: ScreenProps) {
             return (
               <Rise key={c.nome} delay={0.35 + i * 0.1} className="grid grid-cols-[1fr_auto] items-center gap-[3cqmin] border-b border-white/[0.08] py-[2.2cqmin] land:py-[1.6cqmin]">
                 <div className="min-w-0">
-                  <p className="truncate text-[3.2cqmin] font-semibold land:text-[2.4cqmin]">{c.nome}</p>
-                  <p className="mt-[0.4cqmin] truncate text-[3.1cqmin] text-snow/65 land:text-[1.5cqmin]">{c.detalhe.split("·")[0]}</p>
+                  <p className="truncate text-[3.2cqmin] font-semibold land:text-[2.6cqmin]">{c.nome}</p>
+                  <p className="mt-[0.4cqmin] truncate text-[3.1cqmin] text-snow/65 land:text-[1.8cqmin]">{c.detalhe.split("·")[0]}</p>
                 </div>
                 <div className="flex items-center gap-[2cqmin]">
                   <span className="hidden h-[0.6cqmin] w-[14cqmin] overflow-hidden rounded-full bg-white/10 land:block"><span className="grow-x block h-full bg-[linear-gradient(90deg,#3B7BF5,#c9b8ff)]" style={{ width: `${Math.min(100, n * 2.2)}%`, ["--d" as string]: `${0.6 + i * 0.1}s` }} /></span>
-                  <span className="w-[6cqmin] text-right text-[3.4cqmin] font-semibold tabular-nums land:w-[4cqmin] land:text-[2.4cqmin]">{n || "—"}</span>
+                  <span className="w-[6cqmin] text-right text-[3.4cqmin] font-semibold tabular-nums land:w-[4cqmin] land:text-[2.6cqmin]">{n || "—"}</span>
                 </div>
               </Rise>
             );
@@ -197,7 +197,7 @@ function TempoMateria({ d }: ScreenProps) {
           <Rise delay={0.2} className="flex h-[12cqmin] w-full gap-[0.5cqmin] overflow-hidden rounded-[1cqmin] land:h-[10cqmin]">
             {top.map((m, i) => (
               <div key={m.materia} className="grow-x flex items-end p-[1.4cqmin]" style={{ width: `${(m.horas / total) * 100}%`, background: cores[i], ["--d" as string]: `${0.4 + i * 0.15}s` }}>
-                <span className="text-[3.1cqmin] font-bold text-abyss tabular-nums land:text-[1.6cqmin]">{Math.round((m.horas / total) * 100)}%</span>
+                <span className="text-[3.1cqmin] font-bold text-abyss tabular-nums land:text-[1.8cqmin]">{Math.round((m.horas / total) * 100)}%</span>
               </div>
             ))}
           </Rise>
@@ -275,7 +275,7 @@ function SegundoCerebro({ d }: ScreenProps) {
         <div className="relative grid w-full place-items-center">
           <div data-hero className="relative grid aspect-square w-[min(66cqmin,max(30cqmin,calc(100cqh-118cqmin)),100%)] place-items-center land:w-[50cqmin]">
             <span aria-hidden className="absolute inset-[18%] rounded-full bg-[radial-gradient(closest-side,rgb(59_123_245/0.5),rgb(123_60_255/0.2)_60%,transparent)] blur-[4cqmin]" />
-            <img decoding="async" src={ASSET("brain_glass_spin.webp")} alt="" aria-hidden className="brain-float relative w-[88%] max-w-none" />
+            <img decoding="async" src={ASSET("brain_glass_spin.webp")} alt="" aria-hidden className="hero-3d brain-float relative w-[88%] max-w-none" />
           </div>
         </div>
       }
@@ -303,9 +303,9 @@ function Redacoes({ d }: ScreenProps) {
               <text x="0" y="122" textAnchor="middle" className="fill-[rgb(170_190_255/0.6)] text-[9px]">0</text>
               <text x="200" y="122" textAnchor="middle" className="fill-[rgb(170_190_255/0.6)] text-[9px]">1000</text>
             </svg>
-            <div className="absolute inset-x-0 bottom-0"><Num3D value={r.melhorNota} className="text-[20cqmin] land:text-[15cqmin]" /></div>
+            <div className="absolute inset-x-0 bottom-0"><Num3D value={r.melhorNota} className="text-[20cqmin] land:text-[13cqmin]" /></div>
           </div>
-          {r.top10 && <p className="mt-[2cqmin] text-[3.1cqmin] font-semibold uppercase tracking-[0.18em] text-[#c9b8ff] land:text-[1.5cqmin]">Top 10% da turma</p>}
+          {r.top10 && <p className="mt-[2cqmin] text-[3.1cqmin] font-semibold uppercase tracking-[0.18em] text-[#c9b8ff] land:text-[1.8cqmin]">Top 10% da turma</p>}
           <p className="mx-auto mt-[3cqmin] max-w-[70cqmin] text-[3.6cqmin] font-semibold leading-[1.25] text-balance land:text-[2.6cqmin]">“{r.tema}”</p>
         </Rise>
       }
@@ -324,7 +324,7 @@ function MateriaEvoluiu({ d }: ScreenProps) {
       visual={
         <Rise delay={0.15} className="w-full self-center">
           <Label>{m.materia}</Label>
-          <svg viewBox="-70 -20 440 250" className="mt-[2cqmin] w-full overflow-visible" data-hero>
+          <svg viewBox="-70 -20 440 250" className="mt-[2cqmin] w-full overflow-visible land:w-[90%]" data-hero>
             <line x1="0" x2="0" y1="0" y2="200" stroke="rgb(170 190 255 / .2)" strokeWidth="1.5" />
             <line x1="300" x2="300" y1="0" y2="200" stroke="rgb(170 190 255 / .2)" strokeWidth="1.5" />
             <line x1="0" x2="300" y1={y(m.de)} y2={y(m.para)} pathLength={1} className="draw" stroke="url(#dk-slope)" strokeWidth="5" />
@@ -357,7 +357,7 @@ function ProgressoGeral({ d }: ScreenProps) {
             <Ring pct={p.cronograma / 100} id="rp2" stroke={30} track="rgb(170 190 255 / .12)" />
             <div className="absolute inset-0 grid place-content-center text-center">
               <Num3D value={p.cronograma} suffix="%" className="text-[12cqmin] land:text-[8cqmin]" />
-              <span className="mt-[1cqmin] text-[3.1cqmin] text-snow/65 land:text-[1.2cqmin]">do cronograma</span>
+              <span className="mt-[1cqmin] text-[3.1cqmin] text-snow/65 land:text-[1.8cqmin]">do cronograma</span>
             </div>
           </div>
           <div className="min-w-0 flex-1 space-y-[3cqmin]">
@@ -393,15 +393,15 @@ function Perfil({ d }: ScreenProps) {
         <div className="relative grid w-full place-items-center">
           <span aria-hidden className="absolute bottom-[6%] h-[10%] w-[46%] rounded-[50%] bg-[radial-gradient(closest-side,rgb(61_255_160/0.55),transparent)] blur-[1.4cqmin]" />
           <span aria-hidden className="absolute size-[62%] rounded-full bg-[radial-gradient(closest-side,rgb(61_255_160/0.22),rgb(123_60_255/0.2)_55%,transparent)] blur-[3cqmin]" />
-          <img decoding="async" src={ASSET("emerald_spin.webp")} alt="" aria-hidden data-hero className="relative w-[min(58cqmin,calc(100cqh-118cqmin))] min-w-[32cqmin] max-w-none drop-shadow-[0_0_4cqmin_rgb(61_255_160/0.35)] land:w-[40cqmin]" />
+          <img decoding="async" src={ASSET("emerald_spin.webp")} alt="" aria-hidden data-hero className="hero-3d relative w-[min(58cqmin,calc(100cqh-118cqmin))] min-w-[32cqmin] max-w-none drop-shadow-[0_0_4cqmin_rgb(61_255_160/0.35)] land:w-[40cqmin]" />
         </div>
       }
       aside={
         <ol className="grid grid-cols-3 gap-[3cqmin]">
           {d.perfil.tracos.map((t, i) => (
             <Rise key={i} delay={0.8 + i * 0.12} className="border-t border-[rgb(61_255_160/0.5)] pt-[1.6cqmin]">
-              <span className="text-[3.1cqmin] font-semibold text-[#6dffb8] tabular-nums land:text-[1.5cqmin]">0{i + 1}</span>
-              <p className="mt-[0.8cqmin] text-[3.1cqmin] leading-[1.3] land:text-[1.8cqmin]">{t}</p>
+              <span className="text-[3.1cqmin] font-semibold text-[#6dffb8] tabular-nums land:text-[1.8cqmin]">0{i + 1}</span>
+              <p className="mt-[0.8cqmin] text-[3.1cqmin] leading-[1.3] land:text-[2.2cqmin]">{t}</p>
             </Rise>
           ))}
         </ol>
@@ -417,13 +417,13 @@ function VideoMentor({ d }: ScreenProps) {
     <Screen
       copy={<><Overline>Fechamento</Overline><Title>{d.aluno.nome}, seu mentor tem<br /><Hl>um recado para você.</Hl></Title></>}
       visual={
-        <Rise delay={0.2} className="w-full self-center">
+        <Rise delay={0.2} className="mx-auto w-full max-w-[calc((100cqh-84cqmin)*0.8)] self-center wide:max-w-none">
           <div data-hero className="overflow-hidden rounded-[1.4cqmin] shadow-[inset_0_0_0_1px_rgb(170_190_255/0.2),0_3cqmin_8cqmin_-2cqmin_rgb(0_0_10/0.9)]">
             <div className="flex items-center gap-[1cqmin] border-b border-white/10 bg-white/[0.04] px-[2.4cqmin] py-[1.6cqmin]">
               {[0, 1, 2].map((i) => <i key={i} className="size-[1.4cqmin] rounded-full bg-white/20" />)}
-              <span className="ml-[2cqmin] text-[3.1cqmin] text-snow/65 land:text-[1.3cqmin]">recado-do-mentor.mp4</span>
+              <span className="ml-[2cqmin] text-[3.1cqmin] text-snow/65 land:text-[1.8cqmin]">recado-do-mentor.mp4</span>
             </div>
-            <div className="relative aspect-[4/5] bg-[radial-gradient(80%_70%_at_70%_30%,rgb(96_72_255/0.55),rgb(0_64_200/0.35)_45%,#03040f_85%)] land:aspect-video">
+            <div className="relative aspect-[4/5] bg-[radial-gradient(80%_70%_at_70%_30%,rgb(96_72_255/0.55),rgb(0_64_200/0.35)_45%,#03040f_85%)] wide:aspect-video">
               {playing && d.mentor.videoUrl ? (
                 <video src={d.mentor.videoUrl} className="size-full object-cover" autoPlay controls playsInline />
               ) : (
@@ -441,10 +441,10 @@ function VideoMentor({ d }: ScreenProps) {
                 <span className="absolute bottom-0 right-0 size-[1.8cqmin] rounded-full border-[0.3cqmin] border-[#03040f] bg-[#7dffb2]" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[3.4cqmin] font-semibold land:text-[2cqmin]">{d.mentor.nome}</p>
-                <p className="text-[3.1cqmin] text-snow/65 land:text-[1.4cqmin]">{d.mentor.mentoria}</p>
+                <p className="text-[3.4cqmin] font-semibold leading-tight land:text-[2.2cqmin]">{d.mentor.nome}</p>
+                <p className="text-[3.1cqmin] text-snow/65 land:text-[1.8cqmin]">{d.mentor.mentoria}</p>
               </div>
-              <span className="text-[3.1cqmin] text-snow/65 tabular-nums land:text-[1.4cqmin]">0:00 / {d.mentor.duracao}</span>
+              <span className="text-[3.1cqmin] text-snow/65 tabular-nums land:text-[1.8cqmin]">0:00 / {d.mentor.duracao}</span>
             </div>
             <div className="relative mx-[2.4cqmin] mb-[2cqmin] h-[0.5cqmin] rounded-full bg-white/10">
               {[0.2, 0.55, 0.8].map((c) => <i key={c} className="absolute top-0 h-full w-[0.4cqmin] bg-[#03040f]" style={{ left: `${c * 100}%` }} />)}
@@ -519,7 +519,7 @@ function Selo({ d }: ScreenProps) {
         <div data-hero className="relative grid aspect-square w-[min(66cqmin,100%)] place-items-center land:w-[44cqmin]">
           <span aria-hidden className="absolute inset-[14%] rounded-full bg-[radial-gradient(closest-side,rgb(123_60_255/0.45),rgb(59_123_245/0.2)_60%,transparent)] blur-[5cqmin]" />
           <span aria-hidden className="holo-ring absolute bottom-[2%] left-1/2 h-[12%] w-[60%] -translate-x-1/2" />
-          <img decoding="async" src={ASSET("medal_spin.webp")} alt="" aria-hidden className="relative w-[96%] max-w-none" />
+          <img decoding="async" src={ASSET("medal_spin.webp")} alt="" aria-hidden className="hero-3d relative w-[96%] max-w-none" />
         </div>
       }
       aside={
@@ -550,7 +550,7 @@ function Meta({ d }: ScreenProps) {
                 onClick={() => !ok && setSel(i)}
                 className={cn("group flex w-full items-center gap-[3cqmin] border-b border-[rgb(170_190_255/0.18)] py-[2.8cqmin] text-left transition-[padding,color] duration-150 ease-out land:py-[2.2cqmin]", sel === i ? "pl-[1.6cqmin] text-snow" : "text-snow/60 hover:text-snow")}
               >
-                <span className={cn("w-[5cqmin] text-[3.1cqmin] font-semibold tabular-nums land:text-[1.5cqmin]", sel === i ? "text-[#c9b8ff]" : "text-snow/65")}>0{i + 1}</span>
+                <span className={cn("w-[5cqmin] text-[3.1cqmin] font-semibold tabular-nums land:text-[1.8cqmin]", sel === i ? "text-[#c9b8ff]" : "text-snow/65")}>0{i + 1}</span>
                 <span className="flex-1 text-[3.6cqmin] font-semibold tracking-[-0.02em] land:text-[2.6cqmin]">{m}</span>
                 <span className={cn("grid size-[4cqmin] place-items-center rounded-full transition-colors land:size-[3cqmin]", sel === i ? "bg-[#c9b8ff] text-[#03040f]" : "shadow-[inset_0_0_0_1px_rgb(170_190_255/0.3)]")}>
                   {sel === i && <Check className="size-[2.4cqmin]" strokeWidth={3} />}
@@ -565,7 +565,7 @@ function Meta({ d }: ScreenProps) {
           <Button variant="gloss" size="xl" onClick={() => setOk(true)} disabled={ok}>
             {ok ? <><Check />Meta definida</> : <>Definir minha meta<ArrowRight /></>}
           </Button>
-          <p className="text-[3.1cqmin] text-snow/60 land:text-[1.9cqmin]">
+          <p className="text-[3.1cqmin] text-snow/60 land:text-[2.2cqmin]">
             {ok ? `Em janeiro, "${d.metasSugeridas[sel]}" vira uma meta na sua plataforma.` : "Em janeiro ela vira uma meta na sua plataforma."}
           </p>
         </Rise>
